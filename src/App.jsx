@@ -57,7 +57,10 @@ const terminalReferenceLines = [
    '$referência = "VANESSA BEECROFT"',
    '$referência = "HIDEO KOJIMA"',
    '$referência = "SHIGERU MIYAMOTO"',
-   '$referência = "HIDEKI KAMIYA"'
+   '$referência = "HIDEKI KAMIYA"',
+   '$referência = "STILL WOOZY"',
+   '$referência = "FRANK SINATRA"',
+   '$referência = "FREDDIE MERCURY"'
 ];
 
 // Embaralha as referências a cada inicialização/abertura do terminal.
@@ -79,14 +82,13 @@ const createTerminalSequence = () => {
    ];
 };
 
-const TERMINAL_SEQUENCE_LENGTH = 16;
+const TERMINAL_SEQUENCE_LENGTH = 19;
 
 const folderContents = {
    joao: [
       { id: "joao-image-1", name: "Sem Título-1.jpg", type: "image", icon: "image", src: "/joao/Sem%20T%C3%ADtulo-1.jpg" },
       { id: "joao-image-2", name: "Sem Título-2.jpg", type: "image", icon: "image", src: "/joao/Sem%20T%C3%ADtulo-2.jpg" },
       { id: "joao-image-3", name: "Sem Título-3.jpg", type: "image", icon: "image", src: "/joao/Sem%20T%C3%ADtulo-3.jpg" },
-      { id: "joao-video-1", name: "DIRETOR.mp4", type: "video", icon: "video", src: "/joao/DIRETOR.mp4" },
    ],
    pedro: [
       { id: "pedro-image-1", name: "3 massacre da serra.png", type: "image", icon: "image", src: "/pedro/3%20massacre%20da%20serra.png" },
@@ -1244,7 +1246,12 @@ function App() {
                      className={`folder-item ${file.type === "image" ? "folder-image-item" : ""}`}
                      key={file.id}
                      onDoubleClick={() => file.type === "image" ? setImageViewer({ ...file, folderId: win.fileId }) : file.type === "video" ? setVideoViewer({ ...file, folderId: win.fileId }) : openFile(file)}
-                     onClick={() => setSelectedFile(file.id)}
+                     onClick={() => {
+                        setSelectedFile(file.id);
+                        if (file.type === "image" && window.matchMedia("(pointer: coarse)").matches) {
+                           setImageViewer({ ...file, folderId: win.fileId });
+                        }
+                     }}
                   >
                      {file.type === "image" ? (
                         <img className="folder-image-thumb" src={file.src} alt={file.name} loading="lazy" />
