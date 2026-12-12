@@ -108,6 +108,14 @@ const folderContents = {
       { id: "danilo-image-4", name: "dan-04.jpeg", type: "image", icon: "image", src: "/danilo/danilo-04.jpeg" },
       { id: "danilo-image-5", name: "dan-05.jpeg", type: "image", icon: "image", src: "/danilo/danilo-05.jpeg" },
    ],
+   gabriel: [
+      { id: "gabriel-image-1", name: "foto-1.jpeg", type: "image", icon: "image", src: "/gabriel/foto-1.jpeg" },
+      { id: "gabriel-image-2", name: "foto-2.jpeg", type: "image", icon: "image", src: "/gabriel/foto-2.jpeg" },
+      { id: "gabriel-image-3", name: "foto-3.jpeg", type: "image", icon: "image", src: "/gabriel/foto-3.jpeg" },
+      { id: "gabriel-image-4", name: "foto-4.jpeg", type: "image", icon: "image", src: "/gabriel/foto-4.jpeg" },
+      { id: "gabriel-image-5", name: "foto-5.jpeg", type: "image", icon: "image", src: "/gabriel/foto-5.jpeg" },
+      { id: "gabriel-image-6", name: "foto-6.jpeg", type: "image", icon: "image", src: "/gabriel/foto-6.jpeg" },
+   ],
 };
 
 
